@@ -135,13 +135,23 @@ struct Index {
   }
 
   private async readImageAsBase64(uri: string): Promise<string> {
-    const file = await fs.open(uri, fs.OpenMode.READ_ONLY);
-    const stat = await fs.stat(file.fd);
-    const buffer = new ArrayBuffer(stat.size);
-    await fs.read(file.fd, buffer);
-    await fs.close(file.fd);
-    const base64:ESObject = new util.Base64Helper().encodeToStringSync(new Uint8Array(buffer));
-    return `${base64}`;
+    // const file = await fs.open(uri, fs.OpenMode.READ_ONLY);
+    // const stat = await fs.stat(file.fd);
+    // const buffer = new ArrayBuffer(stat.size);
+    // await fs.read(file.fd, buffer);
+    // await fs.close(file.fd);
+    // const base64:ESObject = new util.Base64Helper().encodeToStringSync(new Uint8Array(buffer));
+    // return `${base64}`;
+
+    const file = fs.openSync(uri, fs.OpenMode.READ_ONLY);
+    const imageSourceApi = image.createImageSource(file.fd);
+    const originalPixelMap = imageSourceApi.createPixelMapSync();
+    let num = originalPixelMap.getPixelBytesNumber();
+    let readBuffer: ArrayBuffer = new ArrayBuffer(num);
+    originalPixelMap.readPixelsToBufferSync(readBuffer);
+    let utilBase64Helper = new util.Base64Helper();
+    // 获取到图片Base64字符串
+    return utilBase64Helper.encodeToStringSync(new Uint8Array(readBuffer));
   }
 
   private formatTime(timestamp: number): string {
