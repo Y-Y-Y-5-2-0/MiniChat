@@ -2,6 +2,7 @@ import picker from '@ohos.file.picker';
 import webSocket from '@ohos.net.webSocket';
 import fs from '@ohos.file.fs';
 import util from '@ohos.util';
+import { image } from '@kit.ImageKit';
 
 type MessageType = 'text' | 'image';
 type MessageContent = string;
@@ -41,13 +42,13 @@ struct Index {
       this.isConnected = true;
       this.sendJoin();
     });
-    socket.on('message', (data) => {
-      const payload:ESObject = data;
+    socket.on('message', (err, data) => {
+      const payload:MessageInfo = JSON.parse(data+"") ;
       if (!payload) {
         return;
       }
       if (payload.type === 'system') {
-        this.appendSystemMessage(payload.message ?? 'System message', payload.timestamp);
+        this.appendSystemMessage(payload.content ?? 'System message', payload.timestamp);
         return;
       }
       if (payload.type === 'message') {
@@ -140,7 +141,7 @@ struct Index {
     await fs.read(file.fd, buffer);
     await fs.close(file.fd);
     const base64:ESObject = new util.Base64Helper().encodeToStringSync(new Uint8Array(buffer));
-    return `data:image/*;base64,${base64}`;
+    return `${base64}`;
   }
 
   private formatTime(timestamp: number): string {
@@ -242,7 +243,7 @@ struct Index {
             .backgroundColor(this.isSelfMessage(message.senderName) ? '#D6F2C6' : '#FFFFFF')
             .borderRadius(10);
         } else {
-          Image(message.content)
+          Image(image.createPixelMapSync((new util.Base64Helper().decodeSync(message.content)).buffer, {size:{height:300,width:300}}))
             .width(140)
             .height(140)
             .objectFit(ImageFit.Contain)
