@@ -1,0 +1,13 @@
+{
+  "name": "wechat-chat-backend",
+  "version": "1.0.0",
+  "description": "Simple WebSocket relay server for chat demo",
+  "main": "server.js",
+  "license": "MIT",
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}

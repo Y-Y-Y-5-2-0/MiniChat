@@ -1,0 +1,56 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "/Users/peixiaoming/.ohos/config/default_weixin_7OpmgRSE6c7BFhFBkCWL1MCPvjrcmNegGjIXE6PBeDM=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "00000019B9FD9493E9726DC976BDC34D34BCE0622B5FEB05D1955E427B9077A7BB4400258914CE964B",
+          "profile": "/Users/peixiaoming/.ohos/config/default_weixin_7OpmgRSE6c7BFhFBkCWL1MCPvjrcmNegGjIXE6PBeDM=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "/Users/peixiaoming/.ohos/config/default_weixin_7OpmgRSE6c7BFhFBkCWL1MCPvjrcmNegGjIXE6PBeDM=.p12",
+          "storePassword": "000000197006D0E018BA0B2C87B4F080391DE125612E82501B43F029D52936909B752D4228464B9801"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "targetSdkVersion": "6.0.0(20)",
+        "compatibleSdkVersion": "6.0.0(20)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug",
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}
