@@ -18,7 +18,7 @@ interface MessageInfo {
 @Entry
 @Component
 struct Index {
-  private readonly serverUrl: string = 'ws://10.34.79.106:8080';
+  private readonly serverUrl: string = 'ws://192.168.31.130:8080';
   private socket?: webSocket.WebSocket;
   @State inputText: string = '';
   @State nameInput: string = '';
@@ -145,7 +145,7 @@ struct Index {
 
     const file = fs.openSync(uri, fs.OpenMode.READ_ONLY);
     const imageSourceApi = image.createImageSource(file.fd);
-    const originalPixelMap = imageSourceApi.createPixelMapSync();
+    const originalPixelMap = imageSourceApi.createPixelMapSync({desiredSize: { width: 300, height: 300 }});
     let num = originalPixelMap.getPixelBytesNumber();
     let readBuffer: ArrayBuffer = new ArrayBuffer(num);
     originalPixelMap.readPixelsToBufferSync(readBuffer);
